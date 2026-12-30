@@ -1,0 +1,93 @@
+@model DiscoverSkardu.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<partial name="_AdminNav" />
+
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="h2 fw-bold mb-1">Platform Overview</h1>
+                <p class="text-muted mb-0">Monitor community submissions, manage listings, and oversee platform growth.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a asp-action="CreateDestination" class="btn btn-sk-navy btn-sm">+ Add Destination</a>
+                <a asp-action="CreateBusiness" class="btn btn-sk-gold btn-sm">+ Add Business</a>
+            </div>
+        </div>
+
+        <!-- KPI Stat Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-sm-6 col-lg-3">
+                <div class="sk-stat-card navy">
+                    <div class="small text-muted fw-semibold">Total Users</div>
+                    <div class="display-6 fw-bold text-dark">@Model.TotalUsers</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="sk-stat-card">
+                    <div class="small text-muted fw-semibold">Destinations</div>
+                    <div class="display-6 fw-bold text-dark">@Model.TotalDestinations</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="sk-stat-card emerald">
+                    <div class="small text-muted fw-semibold">Hotels &amp; Businesses</div>
+                    <div class="display-6 fw-bold text-dark">@Model.TotalBusinesses</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="sk-stat-card gold">
+                    <div class="small text-muted fw-semibold">Pending Submissions</div>
+                    <div class="display-6 fw-bold text-warning">@Model.PendingSubmissions</div>
+                    <div class="small text-muted mt-1">@Model.ApprovedSubmissions approved • @Model.RejectedSubmissions rejected</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Community Submissions -->
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Recent Community Submissions</h5>
+                <a asp-action="Submissions" class="btn btn-sm btn-outline-primary rounded-pill">Review All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Submitted By</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var s in Model.RecentSubmissions)
+                        {
+                            var badgeClass = s.Status switch
+                            {
+                                SubmissionStatus.Approved => "bg-success",
+                                SubmissionStatus.Rejected => "bg-danger",
+                                _ => "bg-warning text-dark"
+                            };
+                            <tr>
+                                <td class="fw-semibold">@s.Title<div class="small text-muted fw-normal">@s.Location</div></td>
+                                <td><span class="badge bg-light text-dark border">@s.SubmissionType</span></td>
+                                <td class="small">@(s.SubmittedByUser?.FullName ?? "User")</td>
+                                <td class="small text-muted">@s.SubmittedAt.ToString("dd MMM yyyy")</td>
+                                <td><span class="badge @badgeClass rounded-pill">@s.Status</span></td>
+                                <td class="text-end">
+                                    <a asp-action="Submissions" class="btn btn-sm btn-outline-dark rounded-pill">Review</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

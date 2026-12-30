@@ -1,0 +1,14 @@
+@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+}
+<div class="bg-white border-bottom shadow-sm">
+    <div class="container py-2 d-flex flex-wrap gap-2 align-items-center">
+        <span class="fw-bold text-dark me-2"><i class="bi bi-shield-lock-fill text-warning me-1"></i>Admin Panel:</span>
+        <a asp-action="Index" class="sk-pill @(currentAction == "Index" ? "active" : "")"><i class="bi bi-speedometer2"></i> Overview</a>
+        <a asp-action="Submissions" class="sk-pill @(currentAction == "Submissions" ? "active" : "")"><i class="bi bi-inbox"></i> Submissions</a>
+        <a asp-action="Destinations" class="sk-pill @(currentAction.Contains("Destination") ? "active" : "")"><i class="bi bi-compass"></i> Destinations</a>
+        <a asp-action="Businesses" class="sk-pill @(currentAction.Contains("Business") ? "active" : "")"><i class="bi bi-building"></i> Businesses</a>
+        <a asp-action="Categories" class="sk-pill @(currentAction == "Categories" ? "active" : "")"><i class="bi bi-tags"></i> Categories</a>
+        <a asp-action="Users" class="sk-pill @(currentAction == "Users" ? "active" : "")"><i class="bi bi-people"></i> Users</a>
+    </div>
+</div>

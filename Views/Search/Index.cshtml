@@ -1,0 +1,119 @@
+@model DiscoverSkardu.ViewModels.SearchViewModel
+@{
+    ViewData["Title"] = "Search Skardu";
+}
+
+<section class="sk-page-header py-5">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="sk-eyebrow text-info">Unified Discovery</div>
+        <h1 class="display-5 fw-bold text-white mb-3">Search Everything in Skardu</h1>
+        <form asp-action="Index" method="get" class="row g-2" style="max-width: 780px;">
+            <div class="col-md-6">
+                <input type="text" name="q" value="@Model.Query" class="form-control form-control-lg rounded-pill px-4 border-0" placeholder="Search lakes, forts, hotels, Mamtu..." />
+            </div>
+            <div class="col-md-4">
+                <select name="type" class="form-select form-select-lg rounded-pill border-0">
+                    <option value="all" selected="@(Model.TypeFilter == "all")">All Modules</option>
+                    <option value="destinations" selected="@(Model.TypeFilter == "destinations")">Destinations</option>
+                    <option value="businesses" selected="@(Model.TypeFilter == "businesses")">Hotels &amp; Businesses</option>
+                    <option value="culture" selected="@(Model.TypeFilter == "culture")">Culture &amp; Food</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-sk-gold btn-lg">Search</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="mb-4 text-muted">
+            Found <strong class="text-dark">@Model.TotalResults</strong> result(s)
+            @if (!string.IsNullOrWhiteSpace(Model.Query))
+            {
+                <span>for "<strong class="text-dark">@Model.Query</strong>"</span>
+            }
+        </div>
+
+        @if (Model.Destinations.Any())
+        {
+            <h4 class="fw-bold mb-3"><i class="bi bi-compass text-info me-2"></i>Tourist Destinations (@Model.Destinations.Count())</h4>
+            <div class="row g-4 mb-5">
+                @foreach (var d in Model.Destinations)
+                {
+                    <div class="col-md-4">
+                        <article class="sk-card">
+                            <div class="sk-card-img-wrap" style="height: 190px;">
+                                <img src="@d.ImageUrl" alt="@d.Name" />
+                                <span class="sk-badge-float">@d.Category?.Name</span>
+                            </div>
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <h6 class="fw-bold mb-1">@d.Name</h6>
+                                <div class="small text-muted mb-2">@d.Location</div>
+                                <p class="small text-muted flex-grow-1">@d.ShortDescription</p>
+                                <a asp-controller="Destinations" asp-action="Details" asp-route-id="@d.Id" class="small fw-bold text-primary text-decoration-none">View Destination <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+
+        @if (Model.Businesses.Any())
+        {
+            <h4 class="fw-bold mb-3"><i class="bi bi-building text-warning me-2"></i>Hotels &amp; Local Businesses (@Model.Businesses.Count())</h4>
+            <div class="row g-4 mb-5">
+                @foreach (var b in Model.Businesses)
+                {
+                    <div class="col-md-4">
+                        <article class="sk-card">
+                            <div class="sk-card-img-wrap" style="height: 190px;">
+                                <img src="@b.ImageUrl" alt="@b.Name" />
+                                <span class="sk-badge-float">@b.Category?.Name</span>
+                            </div>
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <h6 class="fw-bold mb-1">@b.Name</h6>
+                                <div class="small text-muted mb-2">@b.Location</div>
+                                <p class="small text-muted flex-grow-1">@b.ShortDescription</p>
+                                <a asp-controller="Businesses" asp-action="Details" asp-route-id="@b.Id" class="small fw-bold text-primary text-decoration-none">View Listing <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+
+        @if (Model.CulturalExperiences.Any())
+        {
+            <h4 class="fw-bold mb-3"><i class="bi bi-stars text-info me-2"></i>Culture &amp; Food (@Model.CulturalExperiences.Count())</h4>
+            <div class="row g-4">
+                @foreach (var c in Model.CulturalExperiences)
+                {
+                    <div class="col-md-4">
+                        <article class="sk-card">
+                            <div class="sk-card-img-wrap" style="height: 190px;">
+                                <img src="@c.ImageUrl" alt="@c.Title" />
+                                <span class="sk-badge-float">@c.Category?.Name</span>
+                            </div>
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <h6 class="fw-bold mb-1">@c.Title</h6>
+                                <p class="small text-muted flex-grow-1">@c.Subtitle</p>
+                                <a asp-controller="Culture" asp-action="Details" asp-route-id="@c.Id" class="small fw-bold text-primary text-decoration-none">Read Story <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+
+        @if (Model.TotalResults == 0)
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-search fs-1 text-muted"></i>
+                <h4 class="mt-3">No matching results</h4>
+                <p class="text-muted">Try searching for "Shangrila", "Deosai", "Shigar", "Mamtu", or "Hotel".</p>
+            </div>
+        }
+    </div>
+</section>

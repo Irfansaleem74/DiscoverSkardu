@@ -1,0 +1,365 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\DiscoverSkardu.bundle.scp.css",
+      "PackagePath": "staticwebassets\\DiscoverSkardu.bundle.scp.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\businesses\\apricot-kitchen.jpg",
+      "PackagePath": "staticwebassets\\images\\businesses\\apricot-kitchen.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\businesses\\balti-guesthouse.jpg",
+      "PackagePath": "staticwebassets\\images\\businesses\\balti-guesthouse.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\businesses\\gems-shop.jpg",
+      "PackagePath": "staticwebassets\\images\\businesses\\gems-shop.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\businesses\\hotel-default.jpg",
+      "PackagePath": "staticwebassets\\images\\businesses\\hotel-default.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\businesses\\k2-expeditions.jpg",
+      "PackagePath": "staticwebassets\\images\\businesses\\k2-expeditions.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\businesses\\shangrila-hotel.jpg",
+      "PackagePath": "staticwebassets\\images\\businesses\\shangrila-hotel.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\businesses\\shigar-serena.jpg",
+      "PackagePath": "staticwebassets\\images\\businesses\\shigar-serena.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\culture\\apricot-harvest.jpg",
+      "PackagePath": "staticwebassets\\images\\culture\\apricot-harvest.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\culture\\balti-architecture.jpg",
+      "PackagePath": "staticwebassets\\images\\culture\\balti-architecture.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\culture\\balti-culture.jpg",
+      "PackagePath": "staticwebassets\\images\\culture\\balti-culture.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\culture\\balti-food.jpg",
+      "PackagePath": "staticwebassets\\images\\culture\\balti-food.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\culture\\butter-tea.jpg",
+      "PackagePath": "staticwebassets\\images\\culture\\butter-tea.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\culture\\polo-festival.jpg",
+      "PackagePath": "staticwebassets\\images\\culture\\polo-festival.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\destinations\\deosai.jpg",
+      "PackagePath": "staticwebassets\\images\\destinations\\deosai.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\destinations\\katpana-desert.jpg",
+      "PackagePath": "staticwebassets\\images\\destinations\\katpana-desert.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\destinations\\khaplu-fort.jpg",
+      "PackagePath": "staticwebassets\\images\\destinations\\khaplu-fort.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\destinations\\lower-kachura.jpg",
+      "PackagePath": "staticwebassets\\images\\destinations\\lower-kachura.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\destinations\\manthokha-waterfall.jpg",
+      "PackagePath": "staticwebassets\\images\\destinations\\manthokha-waterfall.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\destinations\\sarfaranga-desert.jpg",
+      "PackagePath": "staticwebassets\\images\\destinations\\sarfaranga-desert.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\destinations\\satpara-lake.jpg",
+      "PackagePath": "staticwebassets\\images\\destinations\\satpara-lake.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\destinations\\shangrila.jpg",
+      "PackagePath": "staticwebassets\\images\\destinations\\shangrila.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\destinations\\shigar-fort.jpg",
+      "PackagePath": "staticwebassets\\images\\destinations\\shigar-fort.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\destinations\\upper-kachura.jpg",
+      "PackagePath": "staticwebassets\\images\\destinations\\upper-kachura.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\fallback-skardu.svg",
+      "PackagePath": "staticwebassets\\images\\fallback-skardu.svg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\images\\hero-skardu.jpg",
+      "PackagePath": "staticwebassets\\images\\hero-skardu.jpg"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "D:\\Downloads\\Web_SE_project\\DiscoverSkardu\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.DiscoverSkardu.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.DiscoverSkardu.props",
+      "PackagePath": "build\\DiscoverSkardu.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.DiscoverSkardu.props",
+      "PackagePath": "buildMultiTargeting\\DiscoverSkardu.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.DiscoverSkardu.props",
+      "PackagePath": "buildTransitive\\DiscoverSkardu.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

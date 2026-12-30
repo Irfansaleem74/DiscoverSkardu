@@ -1,0 +1,50 @@
+@model IEnumerable<DiscoverSkardu.ViewModels.AdminUserViewModel>
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<partial name="_AdminNav" />
+
+<section class="py-5">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-4">Registered Users</h1>
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Location</th>
+                            <th>Submissions</th>
+                            <th>Role</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var u in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@u.FullName</td>
+                                <td class="small">@u.Email</td>
+                                <td class="small text-muted">@(u.Location ?? "—")</td>
+                                <td>@u.SubmissionCount</td>
+                                <td>
+                                    <span class="badge @(u.Role == "Admin" ? "bg-warning text-dark" : "bg-light text-dark border")">@u.Role</span>
+                                </td>
+                                <td class="text-end">
+                                    <form asp-action="ToggleAdminRole" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@u.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary rounded-pill">
+                                            @(u.Role == "Admin" ? "Demote to User" : "Make Admin")
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

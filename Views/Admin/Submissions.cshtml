@@ -1,0 +1,95 @@
+@model IEnumerable<DiscoverSkardu.Models.CommunitySubmission>
+@{
+    ViewData["Title"] = "Review Submissions";
+    var selectedStatus = ViewBag.SelectedStatus as string;
+}
+
+<partial name="_AdminNav" />
+
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+            <div>
+                <h1 class="h2 fw-bold mb-1">Community Submission Queue</h1>
+                <p class="text-muted mb-0">Approving a submission automatically publishes it to the live website.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a asp-action="Submissions" class="sk-pill @(string.IsNullOrEmpty(selectedStatus) ? "active" : "")">All</a>
+                <a asp-action="Submissions" asp-route-status="Pending" class="sk-pill @(selectedStatus == "Pending" ? "active" : "")">Pending</a>
+                <a asp-action="Submissions" asp-route-status="Approved" class="sk-pill @(selectedStatus == "Approved" ? "active" : "")">Approved</a>
+                <a asp-action="Submissions" asp-route-status="Rejected" class="sk-pill @(selectedStatus == "Rejected" ? "active" : "")">Rejected</a>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="card border-0 shadow-sm rounded-4 p-5 text-center text-muted">
+                No submissions found in this filter.
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var item in Model)
+                {
+                    var badgeClass = item.Status switch
+                    {
+                        SubmissionStatus.Approved => "bg-success",
+                        SubmissionStatus.Rejected => "bg-danger",
+                        _ => "bg-warning text-dark"
+                    };
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm rounded-4 p-4">
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-3">
+                                    <img src="@item.ImageUrl" alt="@item.Title" class="w-100 rounded-3" style="height: 170px; object-fit: cover;" />
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <span class="badge bg-primary">@item.SubmissionType</span>
+                                        <span class="badge bg-light text-dark border">@item.Category?.Name</span>
+                                        <span class="badge @badgeClass rounded-pill">@item.Status</span>
+                                    </div>
+                                    <h5 class="fw-bold mb-1">@item.Title</h5>
+                                    <div class="small text-muted mb-2">
+                                        <i class="bi bi-geo-alt me-1"></i>@item.Location • By <strong>@(item.SubmittedByUser?.FullName ?? "Unknown")</strong> on @item.SubmittedAt.ToString("dd MMM yyyy")
+                                    </div>
+                                    <p class="small text-secondary mb-2">@item.Description</p>
+                                    @if (!string.IsNullOrWhiteSpace(item.AdminNotes))
+                                    {
+                                        <div class="small text-muted"><strong>Review Note:</strong> @item.AdminNotes</div>
+                                    }
+                                </div>
+                                <div class="col-md-3">
+                                    @if (item.Status == SubmissionStatus.Pending)
+                                    {
+                                        <form asp-action="ApproveSubmission" method="post" class="mb-2">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <input type="text" name="adminNotes" class="form-control form-control-sm mb-2" placeholder="Optional approval note..." />
+                                            <button type="submit" class="btn btn-success btn-sm w-100 fw-semibold">
+                                                <i class="bi bi-check-circle me-1"></i>Approve &amp; Publish
+                                            </button>
+                                        </form>
+                                        <form asp-action="RejectSubmission" method="post">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <input type="hidden" name="adminNotes" value="Submission declined by moderator." />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                                                <i class="bi bi-x-circle me-1"></i>Reject
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <div class="text-center text-muted small">
+                                            Reviewed @(item.ReviewedAt?.ToString("dd MMM yyyy") ?? "")
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

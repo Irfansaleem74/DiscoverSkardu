@@ -1,0 +1,84 @@
+@model DiscoverSkardu.Models.Business
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="sk-page-header py-5">
+    <div class="container position-relative" style="z-index: 2;">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-info text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index" class="text-info text-decoration-none">Hotels &amp; Businesses</a></li>
+                <li class="breadcrumb-item active text-white">@Model.Name</li>
+            </ol>
+        </nav>
+        <span class="badge bg-info text-dark rounded-pill px-3 py-2 mb-2">@Model.Category?.Name</span>
+        <h1 class="display-5 fw-bold text-white mb-2">@Model.Name</h1>
+        <p class="lead text-white-50 mb-0"><i class="bi bi-geo-alt-fill text-info me-2"></i>@Model.Location</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="rounded-4 overflow-hidden shadow mb-4" style="max-height: 440px;">
+                    <img src="@Model.ImageUrl" alt="@Model.Name" class="w-100 h-100" style="object-fit: cover;" />
+                </div>
+                <h3 class="fw-bold mb-3">About This Business</h3>
+                <p class="fs-5 text-secondary lh-lg">@Model.Description</p>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow rounded-4 p-4">
+                    <h5 class="fw-bold mb-4">Contact &amp; Details</h5>
+                    <ul class="list-unstyled d-grid gap-3 mb-4">
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-geo-alt fs-4 text-info"></i>
+                            <div>
+                                <div class="small text-muted">Address / Area</div>
+                                <div class="fw-semibold">@Model.Location</div>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-telephone fs-4 text-info"></i>
+                            <div>
+                                <div class="small text-muted">Phone</div>
+                                <div class="fw-semibold">@Model.ContactPhone</div>
+                            </div>
+                        </li>
+                        @if (!string.IsNullOrWhiteSpace(Model.ContactEmail))
+                        {
+                            <li class="d-flex align-items-start gap-3">
+                                <i class="bi bi-envelope fs-4 text-info"></i>
+                                <div>
+                                    <div class="small text-muted">Email</div>
+                                    <div class="fw-semibold">@Model.ContactEmail</div>
+                                </div>
+                            </li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.PriceRange))
+                        {
+                            <li class="d-flex align-items-start gap-3">
+                                <i class="bi bi-tag fs-4 text-info"></i>
+                                <div>
+                                    <div class="small text-muted">Price Tier</div>
+                                    <div class="fw-semibold">@Model.PriceRange</div>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-grid gap-2">
+                        <a href="tel:@Model.ContactPhone" class="btn btn-sk-gold">
+                            <i class="bi bi-telephone-outbound me-2"></i>Call Business
+                        </a>
+                        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Listings
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

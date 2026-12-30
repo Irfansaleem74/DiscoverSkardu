@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="60%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <polygon points="0,420 180,210 340,350 520,160 720,340 800,260 800,500 0,500" fill="#15325B"/>
+  <polygon points="180,210 220,255 180,248 145,260" fill="#F8FAFC"/>
+  <polygon points="520,160 570,215 520,205 475,220" fill="#F8FAFC"/>
+  <rect y="400" width="800" height="100" fill="#0B1F3A" opacity="0.88"/>
+  <text x="400" y="458" font-family="Georgia, serif" font-size="28" fill="#F3E5AB" text-anchor="middle" font-weight="bold">DISCOVER SKARDU</text>
+</svg>

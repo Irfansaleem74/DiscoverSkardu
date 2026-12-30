@@ -1,0 +1,140 @@
+@model DiscoverSkardu.ViewModels.CommunitySubmissionViewModel
+@{
+    ViewData["Title"] = "Contribute to Discover Skardu";
+}
+
+<section class="sk-page-header py-5">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="sk-eyebrow text-info">Community Discovery</div>
+        <h1 class="display-5 fw-bold text-white mb-2">Share a Skardu Gem</h1>
+        <p class="lead text-white-50 mb-0" style="max-width: 660px;">
+            Recommend a hidden valley, list your local hotel or restaurant, or share a Balti cultural tradition. All submissions are reviewed by our team before going live.
+        </p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+                    <form asp-action="Submit" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3"></div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="SubmissionType" class="form-label fw-semibold"></label>
+                                <select asp-for="SubmissionType" id="submissionTypeSelect" class="form-select form-select-lg rounded-3" asp-items="Html.GetEnumSelectList<ModuleType>()"></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="CategoryId" class="form-label fw-semibold"></label>
+                                <select asp-for="CategoryId" id="categorySelect" class="form-select form-select-lg rounded-3">
+                                    @foreach (var cat in Model.AvailableCategories)
+                                    {
+                                        <option value="@cat.Id" data-module="@((int)cat.ModuleType)">@cat.Name (@cat.ModuleType)</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-7">
+                                <label asp-for="Title" class="form-label fw-semibold"></label>
+                                <input asp-for="Title" class="form-control rounded-3" placeholder="e.g., Basho Valley Pine Meadows" />
+                                <span asp-validation-for="Title" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-5">
+                                <label asp-for="Location" class="form-label fw-semibold"></label>
+                                <input asp-for="Location" class="form-control rounded-3" placeholder="e.g., Shigar Valley, Skardu" />
+                                <span asp-validation-for="Location" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Description" rows="4" class="form-control rounded-3" placeholder="Describe what makes this place, business, or tradition special..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Destination / Culture Fields -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label asp-for="BestTimeToVisit" class="form-label fw-semibold"></label>
+                                <input asp-for="BestTimeToVisit" class="form-control rounded-3" placeholder="e.g., June to September" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="VisitorInfo" class="form-label fw-semibold"></label>
+                                <input asp-for="VisitorInfo" class="form-control rounded-3" placeholder="Road access, entry fees..." />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="TravelTips" class="form-label fw-semibold"></label>
+                                <input asp-for="TravelTips" class="form-control rounded-3" placeholder="Helpful advice for visitors" />
+                            </div>
+                        </div>
+
+                        <!-- Business Contact Fields -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label asp-for="ContactPhone" class="form-label fw-semibold"></label>
+                                <input asp-for="ContactPhone" class="form-control rounded-3" placeholder="+92 3xx xxxxxxx (if business)" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="ContactEmail" class="form-label fw-semibold"></label>
+                                <input asp-for="ContactEmail" class="form-control rounded-3" placeholder="contact@business.pk" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="PriceRange" class="form-label fw-semibold"></label>
+                                <input asp-for="PriceRange" class="form-control rounded-3" placeholder="e.g., $$ • PKR 8,000" />
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-3 bg-light border mb-4">
+                            <h6 class="fw-bold mb-3"><i class="bi bi-camera me-2 text-primary"></i>Photograph</h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="ImageFile" class="form-label small fw-semibold"></label>
+                                    <input asp-for="ImageFile" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                                    <span asp-validation-for="ImageFile" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="ImageUrl" class="form-label small fw-semibold"></label>
+                                    <input asp-for="ImageUrl" class="form-control" placeholder="/images/destinations/shangrila.jpg" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small text-muted"><i class="bi bi-clock-history me-1"></i>Status starts as <strong>Pending</strong> until Admin approval.</span>
+                            <button type="submit" class="btn btn-sk-gold btn-lg px-5">Submit for Review</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const typeSelect = document.getElementById('submissionTypeSelect');
+            const catSelect = document.getElementById('categorySelect');
+            function filterCategories() {
+                const selectedType = typeSelect.value;
+                let firstVisible = null;
+                Array.from(catSelect.options).forEach(opt => {
+                    const match = opt.dataset.module === selectedType;
+                    opt.hidden = !match;
+                    if (match && !firstVisible) firstVisible = opt;
+                });
+                if (firstVisible && catSelect.selectedOptions[0]?.hidden) {
+                    firstVisible.selected = true;
+                }
+            }
+            typeSelect.addEventListener('change', filterCategories);
+            filterCategories();
+        })();
+    </script>
+}

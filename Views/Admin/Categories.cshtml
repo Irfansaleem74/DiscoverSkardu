@@ -1,0 +1,73 @@
+@model IEnumerable<DiscoverSkardu.Models.Category>
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<partial name="_AdminNav" />
+
+<section class="py-5">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-4">Manage Categories</h1>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <h5 class="fw-bold mb-3">Create Category</h5>
+                    <form asp-action="CreateCategory" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Name</label>
+                            <input type="text" name="name" required class="form-control" placeholder="e.g., Alpine Passes" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Module</label>
+                            <select name="moduleType" class="form-select" asp-items="Html.GetEnumSelectList<ModuleType>()"></select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Description</label>
+                            <textarea name="description" rows="2" class="form-control"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Bootstrap Icon Class</label>
+                            <input type="text" name="iconClass" class="form-control" value="bi-compass" />
+                        </div>
+                        <button type="submit" class="btn btn-sk-navy w-100">Add Category</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Module</th>
+                                    <th>Items</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var c in Model)
+                                {
+                                    var count = c.Destinations.Count + c.Businesses.Count + c.CulturalExperiences.Count;
+                                    <tr>
+                                        <td class="fw-semibold"><i class="bi @c.IconClass me-2 text-primary"></i>@c.Name</td>
+                                        <td><span class="badge bg-light text-dark border">@c.ModuleType</span></td>
+                                        <td>@count</td>
+                                        <td class="text-end">
+                                            <form asp-action="DeleteCategory" method="post" class="d-inline" onsubmit="return confirm('Delete this category?');">
+                                                <input type="hidden" name="id" value="@c.Id" />
+                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

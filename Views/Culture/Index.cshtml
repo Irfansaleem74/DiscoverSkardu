@@ -1,0 +1,73 @@
+@model DiscoverSkardu.ViewModels.CultureListViewModel
+@{
+    ViewData["Title"] = "Balti Culture & Traditional Food";
+}
+
+<section class="sk-page-header">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="sk-eyebrow text-info">Heritage &amp; Cuisine</div>
+        <h1 class="display-5 fw-bold text-white mb-2">Balti Culture, Food &amp; Traditions</h1>
+        <p class="lead text-white-50 mb-0" style="max-width: 680px;">
+            Taste centuries-old mountain recipes, witness freestyle polo matches, and explore Tibetan-Balti architectural heritage.
+        </p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+            <form asp-action="Index" method="get" class="row g-3 align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" name="search" value="@Model.SearchQuery" class="form-control border-start-0" placeholder="Search Mamtu, butter tea, polo, architecture..." />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <select name="categoryId" class="form-select">
+                        <option value="">All Culture &amp; Food Categories</option>
+                        @foreach (var cat in Model.Categories)
+                        {
+                            <option value="@cat.Id" selected="@(Model.SelectedCategoryId == cat.Id)">@cat.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-sk-navy w-100">Filter</button>
+                    @if (!string.IsNullOrWhiteSpace(Model.SearchQuery) || Model.SelectedCategoryId.HasValue)
+                    {
+                        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill"><i class="bi bi-x-lg"></i></a>
+                    }
+                </div>
+            </form>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var exp in Model.Experiences)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="sk-card">
+                        <div class="sk-card-img-wrap">
+                            <img src="@exp.ImageUrl" alt="@exp.Title" loading="lazy" />
+                            <span class="sk-badge-float">@exp.Category?.Name</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h5 class="fw-bold mb-1">@exp.Title</h5>
+                            @if (!string.IsNullOrWhiteSpace(exp.Subtitle))
+                            {
+                                <div class="small text-primary fw-semibold mb-2">@exp.Subtitle</div>
+                            }
+                            <p class="small text-muted flex-grow-1 mb-3">
+                                @(exp.Description.Length > 150 ? exp.Description[..147] + "..." : exp.Description)
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                                <span class="small text-muted"><i class="bi bi-geo-alt me-1"></i>@(exp.Location ?? "Skardu")</span>
+                                <a asp-action="Details" asp-route-id="@exp.Id" class="btn btn-sm btn-sk-navy">Read More</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,81 @@
+@model DiscoverSkardu.ViewModels.BusinessListViewModel
+@{
+    ViewData["Title"] = "Hotels & Local Businesses";
+}
+
+<section class="sk-page-header">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="sk-eyebrow text-info">Hospitality &amp; Services</div>
+        <h1 class="display-5 fw-bold text-white mb-2">Hotels, Restaurants &amp; Local Businesses</h1>
+        <p class="lead text-white-50 mb-0" style="max-width: 660px;">
+            Connect with luxury heritage resorts, cozy Balti guest houses, authentic restaurants, local craft shops, and licensed tour operators.
+        </p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+            <form asp-action="Index" method="get" class="row g-3 align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" name="search" value="@Model.SearchQuery" class="form-control border-start-0" placeholder="Search hotels, guest houses, cafes, jeep guides..." />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <select name="categoryId" class="form-select">
+                        <option value="">All Business Categories</option>
+                        @foreach (var cat in Model.Categories)
+                        {
+                            <option value="@cat.Id" selected="@(Model.SelectedCategoryId == cat.Id)">@cat.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-sk-navy w-100">Filter</button>
+                    @if (!string.IsNullOrWhiteSpace(Model.SearchQuery) || Model.SelectedCategoryId.HasValue)
+                    {
+                        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill"><i class="bi bi-x-lg"></i></a>
+                    }
+                </div>
+            </form>
+
+            <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
+                <a asp-action="Index" asp-route-search="@Model.SearchQuery" class="sk-pill @(!Model.SelectedCategoryId.HasValue ? "active" : "")">All Listings</a>
+                @foreach (var cat in Model.Categories)
+                {
+                    <a asp-action="Index" asp-route-categoryId="@cat.Id" asp-route-search="@Model.SearchQuery" class="sk-pill @(Model.SelectedCategoryId == cat.Id ? "active" : "")">
+                        <i class="bi @cat.IconClass"></i> @cat.Name
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var biz in Model.Businesses)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="sk-card">
+                        <div class="sk-card-img-wrap">
+                            <img src="@biz.ImageUrl" alt="@biz.Name" loading="lazy" />
+                            <span class="sk-badge-float">@biz.Category?.Name</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="small text-muted mb-1"><i class="bi bi-geo-alt text-info me-1"></i>@biz.Location</div>
+                            <h5 class="fw-bold mb-2">@biz.Name</h5>
+                            <p class="small text-muted flex-grow-1 mb-3">@biz.ShortDescription</p>
+                            <div class="small text-secondary mb-3">
+                                <i class="bi bi-telephone text-primary me-1"></i>@biz.ContactPhone
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                                <span class="badge bg-light text-dark border">@(biz.PriceRange ?? "Local Listing")</span>
+                                <a asp-action="Details" asp-route-id="@biz.Id" class="btn btn-sm btn-sk-navy">View Details</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>

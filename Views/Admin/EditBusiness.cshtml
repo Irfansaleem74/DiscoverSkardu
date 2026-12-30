@@ -1,0 +1,82 @@
+@model DiscoverSkardu.Models.Business
+@{
+    ViewData["Title"] = "Edit Business";
+    var categories = ViewBag.Categories as IEnumerable<DiscoverSkardu.Models.Category> ?? Enumerable.Empty<DiscoverSkardu.Models.Category>();
+}
+
+<partial name="_AdminNav" />
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+                    <h2 class="fw-bold mb-4">Edit Business: @Model.Name</h2>
+                    <form asp-action="EditBusiness" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3"></div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Name" class="form-label fw-semibold"></label>
+                                <input asp-for="Name" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="CategoryId" class="form-label fw-semibold"></label>
+                                <select asp-for="CategoryId" class="form-select">
+                                    @foreach (var c in categories)
+                                    {
+                                        <option value="@c.Id">@c.Name</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Location" class="form-label fw-semibold"></label>
+                                <input asp-for="Location" class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="ContactPhone" class="form-label fw-semibold"></label>
+                                <input asp-for="ContactPhone" class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="PriceRange" class="form-label fw-semibold"></label>
+                                <input asp-for="PriceRange" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ShortDescription" class="form-label fw-semibold"></label>
+                            <input asp-for="ShortDescription" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Replace Image</label>
+                                <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="ImageUrl" class="form-label fw-semibold"></label>
+                                <input asp-for="ImageUrl" class="form-control" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="ContactEmail" class="form-label fw-semibold"></label>
+                                <input asp-for="ContactEmail" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input asp-for="IsFeatured" class="form-check-input" />
+                            <label asp-for="IsFeatured" class="form-check-label fw-semibold"></label>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Businesses" class="btn btn-outline-secondary rounded-pill">Cancel</a>
+                            <button type="submit" class="btn btn-sk-navy px-4">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
